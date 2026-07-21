@@ -1,0 +1,115 @@
+{
+  "decisions": [
+    {
+      "id": "dec-001",
+      "title": "AI Integration",
+      "summary": "The game heavily leverages AWS Bedrock models (Nova Pro, Claude Sonnet 3.7/4) for item generation, crafting logic, item appraisal, and image generation.",
+      "tags": [
+        "AI",
+        "AWS",
+        "game mechanics"
+      ],
+      "source_file": "product.md"
+    },
+    {
+      "id": "dec-002",
+      "title": "Project Structure",
+      "summary": "The project is organized into distinct directories for client, server, item images, documentation, scripts, and Docker configuration, promoting modularity and clarity.",
+      "tags": [
+        "project structure",
+        "modularity"
+      ],
+      "source_file": "structure.md"
+    },
+    {
+      "id": "dec-003",
+      "title": "Frontend Systems Architecture",
+      "summary": "The client uses a system-based architecture where independent systems communicate via events, including socket, physics, game object, and item/inventory systems.",
+      "tags": [
+        "frontend architecture",
+        "event-driven"
+      ],
+      "source_file": "structure.md"
+    },
+    {
+      "id": "dec-004",
+      "title": "Infrastructure as Code",
+      "summary": "Each service has its own 'iac/' directory containing CloudFormation YAML templates, deployment scripts, and environment-specific configurations.",
+      "tags": [
+        "infrastructure as code",
+        "deployment"
+      ],
+      "source_file": "structure.md"
+    },
+    {
+      "id": "dec-005",
+      "title": "Testing Structure",
+      "summary": "Server tests are located in '__tests__/' directories alongside source code, while client tests use Vitest with Vue Test Utils, ensuring comprehensive testing coverage.",
+      "tags": [
+        "testing",
+        "unit tests"
+      ],
+      "source_file": "structure.md"
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule-001",
+      "rule": "File naming conventions must follow kebab-case for file names, component names, and message types; camelCase for JavaScript/TypeScript variables and functions; PascalCase for Vue components and TypeScript interfaces.",
+      "scope": "project-wide",
+      "notes": null,
+      "source_file": "structure.md"
+    },
+    {
+      "id": "rule-002",
+      "rule": "TypeScript is preferred for file extensions (.ts/.js) with JavaScript used for legacy word lists.",
+      "scope": "project-wide",
+      "notes": null,
+      "source_file": "structure.md"
+    },
+    {
+      "id": "rule-003",
+      "rule": "WebSocket messages must follow consistent naming patterns (kebab-case).",
+      "scope": "server",
+      "notes": null,
+      "source_file": "structure.md"
+    },
+    {
+      "id": "rule-004",
+      "rule": "Use ESLint for linting with Vue and TypeScript configurations, and Prettier for code formatting.",
+      "scope": "project-wide",
+      "notes": null,
+      "source_file": "tech.md"
+    },
+    {
+      "id": "rule-005",
+      "rule": "Strict type checking must be enabled in TypeScript.",
+      "scope": "project-wide",
+      "notes": null,
+      "source_file": "tech.md"
+    }
+  ],
+  "warnings": [
+    {
+      "id": "warn-001",
+      "area": "AI Integration",
+      "message": "Heavy reliance on AWS Bedrock models may introduce risks related to service availability and model accuracy.",
+      "severity": "medium",
+      "source_file": "product.md"
+    },
+    {
+      "id": "warn-002",
+      "area": "Data Persistence",
+      "message": "Using DynamoDB for game state and inventory persistence requires careful management of read/write capacity to avoid throttling.",
+      "severity": "high",
+      "source_file": "tech.md"
+    },
+    {
+      "id": "warn-003",
+      "area": "Security",
+      "message": "Ensure proper configuration of Amazon Cognito for user authentication to prevent unauthorized access.",
+      "severity": "high",
+      "source_file": "tech.md"
+    }
+  ]
+}
