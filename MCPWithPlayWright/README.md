@@ -57,11 +57,13 @@ uv run host.py
 1. open_weather_forecast_israel
 2. enter_weather_forecast_city_israel
 3. select_weather_forecast_city_israel
+4. extract_weather_forecast_page_content_israel
 
 הכלים משתמשים ב-Playwright כדי:
 - לפתוח את הדפדפן
 - למלא את שדה החיפוש
 - לבחור את האפשרות הראשונה ברשימת התוצאות
+- לחלץ את תוכן התחזית מהעמוד ולתת ל-LLM לענות ישירות מתוך התוכן
 
 ## דוגמאות לשאלות שה-Agent יודע לענות
 ### ישראל
@@ -76,7 +78,7 @@ uv run host.py
 
 ## קבצים מרכזיים
 - host.py: מנהל השיחה, טוען MCP clients, ומבצע Tool Calling מול מודל שפה.
-- weather_Israel.py: כלים לישראל עם Playwright (פתיחה, הזנת עיר, בחירה מהרשימה).
+- weather_Israel.py: כלים לישראל עם Playwright (פתיחה, הזנת עיר, בחירה מהרשימה, חילוץ תוכן התחזית).
 - weather_USA.py: כלים ל-USA (תחזית והתראות).
 - client.py: לקוח MCP שמתחבר לשרתים ומפעיל כלים.
 
@@ -92,5 +94,3 @@ uv run host.py
 3. אם יש שגיאות Import בעורך:
 - ודאו שהפרויקט נפתח עם interpreter של הסביבה שנוצרה ע"י uv.
 
-## הערה
-הפרויקט מיועד ללמידה והתנסות בתכנון MCP ייעודי ובשרשרת כלים, ולא כתחליף למנוע חיפוש כללי.

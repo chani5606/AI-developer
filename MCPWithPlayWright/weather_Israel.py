@@ -1,4 +1,5 @@
 import asyncio
+import re
 from pydantic import Field
 from mcp.server.fastmcp import FastMCP
 from playwright.async_api import async_playwright, Browser, Page
@@ -164,6 +165,61 @@ async def select_weather_forecast_city_israel() -> str:
         return "City selected successfully. Forecast page should now be displayed in the browser."
     except Exception as e:
         return f"Error selecting city: {str(e)}"
+
+
+def clean_page_text(text: str) -> str:
+    """Normalize page text so the host can pass a compact, readable context to the LLM."""
+    lines = [re.sub(r"\s+", " ", line).strip() for line in text.splitlines()]
+    lines = [line for line in lines if line]
+
+    cleaned_lines: list[str] = []
+    previous_line = None
+    for line in lines:
+        if line != previous_line:
+            cleaned_lines.append(line)
+        previous_line = line
+
+    return "\n".join(cleaned_lines)
+
+
+@mcp.tool()
+async def extract_weather_forecast_page_content_israel() -> str:
+    """
+    Step 4: Extracts the visible forecast page content and returns cleaned text for the LLM.
+    """
+    try:
+        page = await get_page()
+        await page.wait_for_load_state("networkidle")
+
+        content_locators = [
+            page.locator("main"),
+            page.locator("[role='main']"),
+            page.locator("body"),
+        ]
+
+        raw_text = ""
+        for locator in content_locators:
+            if await locator.count() == 0:
+                continue
+
+            try:
+                raw_text = await locator.first.inner_text(timeout=5000)
+                if raw_text.strip():
+                    break
+            except Exception:
+                continue
+
+        if not raw_text.strip():
+            return "Error extracting page content: No readable content found on the forecast page."
+
+        cleaned_text = clean_page_text(raw_text)
+
+        if not cleaned_text:
+            return "Error extracting page content: Page content was empty after cleaning."
+
+        return cleaned_text
+    except Exception as e:
+        return f"Error extracting page content: {str(e)}"
 
 
 def main():

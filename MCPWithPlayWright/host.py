@@ -18,10 +18,11 @@ When the user asks for weather/forecast in Israel or names an Israeli city, you 
 1) weather_Israel__open_weather_forecast_israel
 2) weather_Israel__enter_weather_forecast_city_israel with city_name in Hebrew
 3) weather_Israel__select_weather_forecast_city_israel
+4) weather_Israel__extract_weather_forecast_page_content_israel
 
 Do not stop after opening the browser. Continue calling tools until city entry and selection are completed.
 If city is provided in English, translate it to Hebrew before calling enter_weather_forecast_city_israel.
-Only provide a final textual answer after the sequence is complete.
+After extracting the page content, answer the user's question directly in chat using that cleaned page content as the source.
 """.strip()
 
 
@@ -35,9 +36,13 @@ class ChatHost:
         self.clients_connected = False
         self.exit_stack = AsyncExitStack()
 
+        api_key = os.getenv("OPENAI_API_KEY")
+        if not api_key:
+            raise RuntimeError("OPENAI_API_KEY is missing. Add it to the project .env file before running host.py.")
+
         transport = httpx.HTTPTransport(verify=False)
         self.openai = OpenAI(
-            api_key=os.getenv("OPENAI_API_KEY"),
+            api_key=api_key,
             http_client=httpx.Client(transport=transport)
         )
 
